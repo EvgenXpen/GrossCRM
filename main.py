@@ -36,7 +36,7 @@ def favicon3():
 
 @app.route("/")
 def home():
-    return render_template("base.html")
+    return render_template("orders.html")
 
 if __name__ == '__main__':
     ip = get_local_ip()

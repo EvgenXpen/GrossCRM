@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}GrossCRM{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    
+  </style>
+</head>
+<body>
+
+<div class="mobile-toggle" onclick="toggleSidebar()">☰</div>
+
+<div id="sidebar" class="sidebar">
+  <h2>GrossCRM</h2>
+  <div class="menu-item">Tasks</div>
+  <div class="menu-item">Leads</div>
+  <div class="menu-item">Work Orders</div>
+  <div class="menu-item">Sales</div>
+  <div class="menu-item">Finance</div>
+  <div class="menu-item">Inventory</div>
+  <div class="menu-item">Clients</div>
+  <div class="menu-item">Calls</div>
+  <div class="menu-item">Settings</div>
+</div>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const main = document.getElementById('main');
+
+function toggleSidebar() {
+  sidebar.classList.toggle('visible');
+  if (window.innerWidth <= 900) {
+    main.style.marginLeft = sidebar.classList.contains('visible') ? '240px' : '0';
+  }
+}
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 900) {
+    main.style.marginLeft = '240px';
+    sidebar.classList.remove('visible');
+  } else {
+    main.style.marginLeft = '0';
+  }
+});
+</script>
+
+</body>
+</html>
